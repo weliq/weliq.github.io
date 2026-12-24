@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import { SITE, ADSENSE, adsEnabled, newsletterForm, BRAND, ANALYTICS } from '../../site.config.mjs';
+import { themeCss, themeName } from '../lib/theme.mjs';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object[];
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  activeCategory?: string;
+  rawTitle?: boolean;
+  footerNewsletter?: boolean;
+}
+const {
+  title, description = SITE.description, image = SITE.defaultOgImage, imageAlt = SITE.name,
+  type = 'website', jsonLd = [], noindex = false, publishedTime, modifiedTime, section, activeCategory, rawTitle = false, footerNewsletter = true,
+} = Astro.props;
+const fullTitle = rawTitle ? title : `${title}｜${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImage = new URL(image, SITE.url).toString();
+const ads = adsEnabled();
+const nl = !!newsletterForm();
+const theme = themeName();
+function themeVarsPrimary(n) { return themeCss(n).match(/--c-primary:(#[0-9A-F]{6})/i)[1]; }
+---
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  {ANALYTICS.ga4Id && (
+    <script is:inline define:vars={{ ga4: ANALYTICS.ga4Id, host: ANALYTICS.productionHost, regions: ANALYTICS.deniedRegions }}>
+      (function () {
+        if (location.hostname !== host) return; // 只喺正式網域上報
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        var D = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
+        var G = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+        gtag('consent', 'default', Object.assign({ region: regions, wait_for_update: 500 }, D));
+        gtag('consent', 'default', G);
+        var c = null; try { c = localStorage.getItem('cookie-consent'); } catch (e) {}
+        if (c === 'all') gtag('consent', 'update', G);
+        else if (c === 'necessary') gtag('consent', 'update', D);
+        gtag('set', 'ads_data_redaction', true);
+        gtag('js', new Date());
+        gtag('config', ga4);
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4);
+        document.head.appendChild(s);
+      })();
+    </script>
+  )}
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="google-site-verification" content="JT3ISTNukWC_801HFaZNogREIs-HomT9Vz-UDf4xB4s" />
+  <meta name="msvalidate.01" content="C700C425CF72489967E11AE748672D10" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex,follow" /> : <meta name="robots" content="index,follow,max-image-preview:large" />}
+  <meta name="theme-color" content={themeVarsPrimary(theme)} />
+  <style is:inline set:html={themeCss(theme)}></style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href={BRAND.favicon32} type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href={BRAND.appleTouchIcon} />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content={SITE.ogLocale} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={imageAlt} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+  {section && <meta property="article:section" content={section} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  {ads && (
+    <script is:inline define:vars={{ client: ADSENSE.publisherId.trim() }}>
+      (function () {
+        var c = null;
+        try { c = localStorage.getItem('cookie-consent'); } catch (e) {}
+        window.adsbygoogle = window.adsbygoogle || [];
+        // 未同意或拒絕個人化 cookies 時，只請求非個人化廣告
+        if (c !== 'all') { window.adsbygoogle.requestNonPersonalizedAds = 1; }
+        var s = document.createElement('script');
+        s.async = true; s.crossOrigin = 'anonymous';
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+        document.head.appendChild(s);
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('ins.adsbygoogle').forEach(function () { (window.adsbygoogle = window.adsbygoogle || []).push({}); });
+        });
+      })();
+    </script>
+  )}
+</head>
+<body data-theme={theme}>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <Header active={activeCategory} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer showNewsletter={footerNewsletter} />
+  <CookieConsent />
+  {SITE.contactEmail && (
+    <script is:inline>
+      document.querySelectorAll('.email-obf').forEach(function (el) {
+        var r = function (s) { return s.split('').reverse().join(''); };
+        var e = r(el.dataset.u) + '@' + r(el.dataset.d), a = document.createElement('a');
+        a.href = 'mailto:' + e; a.textContent = el.dataset.label || e; el.textContent = ''; el.appendChild(a);
+      });
+    </script>
+  )}
+  {nl && (
+    <script is:inline>
+      document.querySelectorAll('form[data-nl]').forEach(function (f) {
+        var st = f.querySelector('.nl-status');
+        var say = function (cls, msg) { f.classList.remove('is-error', 'is-done', 'is-busy'); if (cls) f.classList.add(cls); st.textContent = msg; };
+        f.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var email = f.querySelector('input[type=email]'), ok = f.querySelector('input[name=consent]'), hp = f.querySelector('input[name="' + f.dataset.hp + '"]');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { say('is-error', '請輸入有效嘅電郵地址。'); email.focus(); return; }
+          if (!ok.checked) { say('is-error', '請先剔選同意私隱政策，先可以訂閱。'); ok.focus(); return; }
+          if (hp && hp.value) { say('is-done', '多謝訂閱！'); return; }
+          var fd = new FormData(f); fd.delete('consent'); if (f.dataset.hp !== '_gotcha') fd.delete(f.dataset.hp);
+          say('is-busy', '提交緊…');
+          var cors = f.dataset.mode === 'cors';
+          var opts = cors ? { method: 'POST', body: fd, headers: { Accept: 'application/json' } } : { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors' };
+          fetch(f.action, opts).then(function (res) {
+            if (cors && !res.ok) throw new Error('bad');
+            say('is-done', '差少少就完成！請去 ' + email.value.trim() + ' 嘅收件箱撳確認連結（無收到記得睇埋垃圾郵件）。');
+            f.reset();
+          }).catch(function () { say('is-error', '暫時未能提交，請稍後再試；如果一直唔得，可以經「聯絡我們」話我哋知。'); });
+        });
+      });
+    </script>
+  )}
+</body>
+</html>
