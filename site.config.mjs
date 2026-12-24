@@ -184,9 +184,9 @@ export const THEME = 'weliq-teal-gold';
 //  ⚠️ 唔好作一個用戶名／ID；未開帳戶就保持留空。
 // =============================================================
 export const NEWSLETTER = {
-  provider: '', // '' | 'buttondown' | 'mailerlite' | 'formspree'
+  provider: 'mailerlite', // '' | 'buttondown' | 'mailerlite' | 'formspree'
   buttondown: { username: '' },
-  mailerlite: { action: '' },
+  mailerlite: { action: 'https://assets.mailerlite.com/jsonp/2884528/forms/207702424575543203/subscribe' },
   formspree: { formId: '' },
   heading: '每星期一封，香港退休及長者福利更新',
   blurb: '樂悠咭、醫療券、年金同津貼有新變動，第一時間話你知。免費訂閱，隨時一撳取消。',
