@@ -6,7 +6,7 @@ updated: 2026-12-25
 category: "living"
 tags: ["長者咭", "樂悠咭", "社會福利署", "長者優惠", "一咭通行"]
 cover: "/images/covers/senior-citizen-card-stop-applications-2027.webp"
-coverAlt: "陽光下的一位長者背影，雙手拿着兩張沒有印字的白色卡片，背景是虛化的街市與茶樓。"
+coverAlt: "陽光下的一位長者背影，雙手拿着兩張白色卡片，背景是虛化的街市與茶樓。"
 author: editor
 takeaways:
   - "社署由 2027 年 2 月 1 日起停止接受長者咭申請；合資格人士最後申請日為 2027 年 1 月 31 日下午 6 時正。"

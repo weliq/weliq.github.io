@@ -42,7 +42,7 @@ export const BRAND = {
   favicon32: '/brand/favicon-32.png',
   appleTouchIcon: '/brand/apple-touch-icon.png', // 180×180，實色底
   footerIcon: '/brand/icon-72.png', // 頁尾細 icon（36px 顯示）
-  footerBlurb: '獨立編輯嘅香港退休、銀髮理財及醫療保障資訊網站。每篇文章返查政府部門、法定機構及公營機構官方網頁，並列明最後核對日期。',
+  footerBlurb: 'Weliq 專寫香港退休規劃、長者福利、醫療保障同銀髮生活。每篇文章返查政府部門、法定機構同公營機構官方網頁，列明最後核對日期；金額同資格以官方最新公布為準。',
 };
 
 // 頁尾連結（分類一欄自動由 CATEGORIES 生成）
@@ -57,18 +57,18 @@ export const FOOTER = {
 // =============================================================
 export const HOME = {
   hero: {
-    eyebrow: '獨立編輯・香港退休與銀髮資訊',
-    title: ['睇清退休每個數，', '先至安心過下半場。'], // 每個元素一行（桌面換行）
-    sub: '樂悠咭「兩蚊兩折」、長者醫療券、香港年金計劃、強積金提取同長者福利——每篇指南都附官方資料來源，並標明最後核對日期。',
-    note: '本站為獨立資訊網站，並非金融、保險或醫療機構。數字以各官方機構最新公布為準。',
+    eyebrow: '香港退休・銀髮理財・長者福利備忘',
+    title: ['樂悠咭、醫療券、年金、強積金，', '退休要用嘅數，一次睇齊。'], // 每個元素一行（桌面換行）
+    sub: '樂悠咭「兩蚊兩折」、長者醫療券、香港年金計劃、強積金提取同各項長者津貼——每篇按政府部門同法定機構官方公布整理，附來源連結同最後核對日期。',
+    note: 'Weliq 唔係銀行、保險公司、醫療機構或持牌財務機構；內容只供一般參考，金額同資格以官方機構最新公布為準。',
     primary: { label: '瀏覽全部指南', href: '/archive/' },
     secondary: { label: '關於 Weliq', href: '/about/' },
   },
-  latestTitle: '最新指南',
-  moreTitle: '更多退休及長者資訊',
+  latestTitle: '最新退休長者指南',
+  moreTitle: '更多退休・長者福利文章',
   moreCount: 6,
   // 精選指南（留空陣列 = 唔顯示呢個區塊）。slug = 文章檔名；icon = 24×24 SVG path（stroke 線條）。
-  highlightsTitle: '四篇重點指南',
+  highlightsTitle: '退休前後必睇',
   highlights: [
     { slug: 'joyyou-card-2-dollar-scheme-2026', title: '樂悠咭・兩蚊兩折', desc: '2026年4月3日起點計車費、申請及手機版', icon: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/><path d="M17 8.5v3"/>' },
     { slug: 'elderly-health-voucher-2026', title: '長者醫療券', desc: '每年 $2,000、配偶共用、灣區 21 個服務點', icon: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 10v5M9.5 12.5h5"/>' },
@@ -79,16 +79,16 @@ export const HOME = {
   categoryBlocks: [],
   categoryBlockMin: 3,
   categoryBlockMax: 3, // 最多幾多個分類區塊
-  browseTitle: '按範疇瀏覽',
+  browseTitle: '按長者題目瀏覽',
 };
 
 // 作者（誠實編輯身份；可自由修改；slug 會成為 /author/<slug>/ 網址）
 export const AUTHORS = {
   'editor': {
-    name: 'Weliq 編輯部',
-    slug: 'editor',
-    title: 'Weliq 編輯部',
-    bio: 'Weliq 編輯部，專寫香港退休規劃、長者福利、醫療保障同穩健理財題目。內容整理自政府部門、法定機構及公營機構官方公布，每篇文章都會標明資料核對日期；遇到未公布或者會變動嘅數字，會清楚寫明「以官方最新公布為準」。編輯部並非持牌金融、保險或醫療專業人士，文章只供一般參考。',
+    name: '阿儀',
+    slug: 'ah-yee',
+    title: 'Weliq 退休主筆',
+    bio: '阿儀專寫香港退休規劃、長者福利、醫療保障同穩健理財題目，整理政府部門、法定機構同公營機構官方公布，並標明核對日期；未公布或會變動嘅數字會寫明「以官方最新公布為準」。阿儀唔係持牌金融、保險、醫療或法律專業人士，文章只供一般參考。',
   },
 };
 export const DEFAULT_AUTHOR = 'editor';
@@ -188,7 +188,7 @@ export const NEWSLETTER = {
   buttondown: { username: '' },
   mailerlite: { action: 'https://assets.mailerlite.com/jsonp/2884528/forms/207702424575543203/subscribe' },
   formspree: { formId: '' },
-  heading: '每星期一封，香港退休及長者福利更新',
+  heading: '每周一封，長者福利同退休資訊',
   blurb: '樂悠咭、醫療券、年金同津貼有新變動，第一時間話你知。免費訂閱，隨時一撳取消。',
 };
 
