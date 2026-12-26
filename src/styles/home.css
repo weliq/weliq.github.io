@@ -1,0 +1,79 @@
+/* =============================================================
+   Weliq 首頁 v2（2026-12-26）— 銀髮退休大字清晰版骨架
+   大字號、寬行距、高對比框線（方角／微圓角 2px、無陰影卡）
+   首屏 3 顆大號政策速查按鈕 → 左對齊純文字 + 右側小圖條目。只喺首頁用（wq- 前綴）。
+   ============================================================= */
+.wq-top { background: var(--c-surface); border-bottom: 2px solid var(--c-primary); padding: 20px 0 20px; }
+.wq-kicker { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; letter-spacing: .06em; color: var(--c-accent-ink); }
+.wq-h1 { margin: 0 0 10px; font-family: var(--font-display); font-size: 22px; line-height: 1.42; font-weight: 800; color: var(--c-primary); letter-spacing: .01em; }
+.wq-sub { margin: 0 0 16px; font-size: 15.5px; line-height: 1.8; color: var(--c-text); }
+
+.wq-quick { display: flex; flex-direction: column; gap: 10px; }
+.wq-btn { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 14px; border: 2px solid var(--c-primary); border-radius: 2px; background: var(--c-surface); color: var(--c-primary); text-decoration: none; transition: background-color .15s, color .15s; }
+.wq-btn:hover { background: var(--c-primary); color: #fff; }
+.wq-btn:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.wq-btn-no { flex: 0 0 auto; font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; line-height: 1; color: var(--c-accent-ink); min-width: 34px; text-align: center; padding-right: 12px; border-right: 1px solid var(--c-primary-line); }
+.wq-btn:hover .wq-btn-no { color: var(--c-accent-on-primary, var(--c-accent)); border-right-color: rgba(255,255,255,.4); }
+.wq-btn-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wq-btn-label { font-size: 21px; font-weight: 800; line-height: 1.3; letter-spacing: .01em; }
+.wq-btn-desc { font-size: 13.5px; line-height: 1.5; color: var(--c-muted); }
+.wq-btn:hover .wq-btn-desc { color: rgba(255,255,255,.9); }
+.wq-btn-go { margin-left: auto; font-size: 24px; font-weight: 700; line-height: 1; }
+
+.wq-sec { padding: 24px 0 26px; }
+.wq-sec--cats { background: var(--c-alt); border-top: 1px solid var(--c-primary-line); border-bottom: 1px solid var(--c-primary-line); }
+.wq-nl { padding-top: 8px; border-top: 0; }
+.wq-about { border-top: 2px solid var(--c-primary); padding: 16px 0 26px; }
+.wq-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c-primary); }
+.wq-head h2 { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.4; font-weight: 800; color: var(--c-primary); }
+.wq-head a { font-size: 14px; font-weight: 700; color: var(--c-primary); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+
+.wq-list { list-style: none; margin: 0; padding: 0; }
+.wq-item { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--c-primary-line); }
+.wq-item:last-child { border-bottom: 0; }
+.wq-item-main { min-width: 0; flex: 1 1 auto; }
+.wq-item-cat { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--c-accent-ink); letter-spacing: .04em; }
+.wq-item-title { margin: 0 0 6px; font-size: 18px; line-height: 1.6; font-weight: 700; letter-spacing: .01em; }
+.wq-item-title a { color: var(--c-text); text-decoration: none; }
+.wq-item-title a:hover { color: var(--c-primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wq-item-date { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.wq-item-img { flex: 0 0 84px; width: 84px; height: 66px; border: 1.5px solid var(--c-primary); border-radius: 2px; overflow: hidden; background: var(--c-alt); }
+.wq-item-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.wq-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.wq-cats li { border-bottom: 1px solid var(--c-primary-line); }
+.wq-cats li:last-child { border-bottom: 0; }
+.wq-cats a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 2px; text-decoration: none; color: var(--c-text); min-height: 52px; }
+.wq-cats a:hover .wq-cat-name { text-decoration: underline; text-underline-offset: 4px; }
+.wq-cat-name { font-size: 19px; font-weight: 700; color: var(--c-primary); }
+.wq-cat-n { font-size: 14px; font-weight: 600; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wq-note { margin: 0; font-size: 13px; line-height: 1.8; color: var(--c-muted); }
+
+@media (min-width: 640px) {
+  .wq-top { padding: 34px 0 30px; }
+  .wq-h1 { font-size: 34px; }
+  .wq-sub { font-size: 17px; }
+  .wq-quick { flex-direction: row; gap: 12px; }
+  .wq-btn { flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 150px; padding: 18px 18px 16px; position: relative; }
+  .wq-btn-no { border-right: 0; padding-right: 0; text-align: left; font-size: 30px; }
+  .wq-btn-label { font-size: 24px; }
+  .wq-btn-desc { font-size: 15px; }
+  .wq-btn-go { position: absolute; right: 16px; top: 18px; margin: 0; }
+  .wq-sec { padding: 32px 0 34px; }
+  .wq-head h2 { font-size: 27px; }
+  .wq-item { gap: 20px; padding: 20px 0; }
+  .wq-item-title { font-size: 21px; }
+  .wq-item-cat { font-size: 13.5px; }
+  .wq-item-date { font-size: 14px; }
+  .wq-item-img { flex-basis: 148px; width: 148px; height: 106px; }
+  .wq-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .wq-cat-name { font-size: 21px; }
+  .wq-note { font-size: 14px; }
+}
+@media (min-width: 1080px) {
+  .wq-top .wrap, .wq-sec .wrap { max-width: 980px; }
+  .wq-h1 { font-size: 40px; }
+  .wq-item-title { font-size: 23px; }
+  .wq-item-img { flex-basis: 168px; width: 168px; height: 118px; }
+  .wq-sec { padding: 38px 0 40px; }
+}

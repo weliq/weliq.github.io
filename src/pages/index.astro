@@ -1,34 +1,24 @@
 ---
-// 通用財經首頁：所有文案、區塊、精選工具都由 site.config.mjs → HOME 控制（見 AGENTS.md「換品牌／換主題」）。
+// Weliq 首頁 — 銀髮退休大字清晰版骨架（2026-12-26 去模板化）：大字號・高對比框線・首屏 3 顆大號政策速查按鈕 → 左純文字右側小圖條目
+import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import CategoryIcon from '../components/CategoryIcon.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE, BRAND, HOME, CATEGORIES, newsletterForm } from '../../site.config.mjs';
-import { getPosts, postUrl, categoryUrl, absUrl } from '../lib/posts';
+import { getPosts, postUrl, categoryUrl, categoryName, readingMinutes, isoDate, formatDate, absUrl } from '../lib/posts';
+
 const posts = await getPosts();
 const nl = !!newsletterForm();
-const shown = new Set();
-const take = (list, n) => { const out = list.filter((p) => !shown.has(p.id)).slice(0, n); out.forEach((p) => shown.add(p.id)); return out; };
-
-// 最新：頭條 + 2
-const [featured, ...side] = take(posts, 3);
-// 精選工具／指南
 const bySlug = Object.fromEntries(posts.map((p) => [p.id, p]));
-const highlights = (HOME.highlights ?? []).filter((t) => bySlug[t.slug]);
-// 分類區塊
-const blockMin = HOME.categoryBlockMin ?? 3;
-const blocks = [];
-for (const k of (HOME.categoryBlocks?.length ? HOME.categoryBlocks : Object.keys(CATEGORIES))) {
-  if (blocks.length >= (HOME.categoryBlockMax ?? 3) || !CATEGORIES[k]) continue;
-  const pool = posts.filter((p) => p.data.category === k && !shown.has(p.id));
-  if (pool.length < blockMin) continue; // 未出現過嘅文章唔夠就唔出（避免得一兩張卡嘅空區塊）
-  blocks.push({ key: k, cat: CATEGORIES[k], items: take(pool, 3) });
-}
-// 更多：未出現過嘅最新文章
-const more = take(posts, HOME.moreCount ?? 6);
 const counts = Object.fromEntries(Object.keys(CATEGORIES).map((k) => [k, posts.filter((p) => p.data.category === k).length]));
 const h = HOME.hero;
+// 3 顆大號政策速查按鈕
+const quick = [
+  { label: '樂悠咭', desc: '兩蚊兩折・申請資格', slug: 'joyyou-card-2-dollar-scheme-2026' },
+  { label: '醫療券', desc: '每年 $2,000・配偶共用', slug: 'elderly-health-voucher-2026' },
+  { label: '年金與強積金', desc: '香港年金・提取方法', slug: 'hk-public-annuity-guide-2026' },
+].map((q, i) => ({ ...q, no: String(i + 1).padStart(2, '0'), href: postUrl(bySlug[q.slug] ?? posts[0]) }));
+const latest = posts.slice(0, 6);
+const more = posts.slice(6, 12);
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', inLanguage: SITE.locale, description: SITE.description,
     potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
@@ -36,81 +26,82 @@ const jsonLd = [
 ];
 ---
 <BaseLayout title={`${SITE.name}｜${SITE.tagline}`} rawTitle jsonLd={jsonLd} footerNewsletter={!nl}>
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="wq-top" aria-labelledby="hero-h">
     <div class="wrap">
-      {h.eyebrow && <p class="hero-eyebrow">{h.eyebrow}</p>}
-      <h1 id="hero-h">{h.title.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
-      {h.sub && <p class="hero-sub">{h.sub}</p>}
-      <div class="hero-actions">
-        {h.primary && <a class="btn btn--cta" href={h.primary.href}>{h.primary.label}</a>}
-        {h.secondary && <a class="btn btn--ghost" href={h.secondary.href}>{h.secondary.label}</a>}
-      </div>
-      {h.note && <p class="hero-note">{h.note}</p>}
+      <p class="wq-kicker">香港退休・銀髮理財・長者福利</p>
+      <h1 id="hero-h" class="wq-h1">{h.title.join('')}</h1>
+      <p class="wq-sub">{h.sub.split('——')[0]}</p>
+      <nav class="wq-quick" aria-label="政策速查">
+        {quick.map((q) => (
+          <a class="wq-btn" href={q.href}>
+            <span class="wq-btn-no" aria-hidden="true">{q.no}</span>
+            <span class="wq-btn-text"><span class="wq-btn-label">{q.label}</span><span class="wq-btn-desc">{q.desc}</span></span>
+            <span class="wq-btn-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 
-  {featured && (
-    <section class="section" aria-labelledby="latest-h">
-      <div class="wrap">
-        <div class="section-head"><h2 id="latest-h">{HOME.latestTitle}</h2><a class="more" href="/archive/">全部文章</a></div>
-        <div class="grid grid--latest">
-          <PostCard post={featured} feature eager />
-          {side.map((p) => <PostCard post={p} />)}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {highlights.length > 0 && (
-    <section class="section" aria-labelledby="tools-h">
-      <div class="wrap">
-        <div class="section-head"><h2 id="tools-h">{HOME.highlightsTitle}</h2></div>
-        <div class="tools">
-          {highlights.map((t) => (
-            <a class="tool" href={postUrl(bySlug[t.slug])}>
-              <span class="tool-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.icon} /></span>
-              <span class="tool-text"><span class="tool-title">{t.title}</span><span class="tool-desc">{t.desc}</span></span>
-              <span class="tool-go" aria-hidden="true">→</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {blocks.map((b) => (
-    <section class="section" aria-labelledby={`cat-${b.key}-h`}>
-      <div class="wrap">
-        <div class="section-head"><h2 id={`cat-${b.key}-h`}>{b.cat.name}</h2><a class="more" href={categoryUrl(b.key)}>更多{b.cat.name}</a></div>
-        <div class="grid">{b.items.map((p) => <PostCard post={p} />)}</div>
-      </div>
-    </section>
-  ))}
-
-  {more.length > 0 && (
-    <section class="section" aria-labelledby="more-h">
-      <div class="wrap">
-        <div class="section-head"><h2 id="more-h">{HOME.moreTitle}</h2><a class="more" href="/archive/">文章彙整</a></div>
-        <div class="grid">{more.map((p) => <PostCard post={p} />)}</div>
-      </div>
-    </section>
-  )}
-
-  <section class="section" aria-labelledby="scope-h">
+  <section class="wq-sec" aria-labelledby="wq-latest-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="scope-h">{HOME.browseTitle}</h2></div>
-      <ul class="chips">
-        {Object.entries(CATEGORIES).map(([k, c]) => (
-          <li><a class="chip" href={categoryUrl(k)}><CategoryIcon cat={k} size={18} /><span>{c.name}</span><span class="chip-count">{counts[k] > 0 ? counts[k] : '整理中'}</span></a></li>
+      <div class="wq-head"><h2 id="wq-latest-h">{HOME.latestTitle}</h2><a href="/archive/">全部文章 →</a></div>
+      <ul class="wq-list">
+        {latest.map((p, i) => (
+          <li class="wq-item">
+            <div class="wq-item-main">
+              <p class="wq-item-cat">{categoryName(p.data.category)}</p>
+              <h3 class="wq-item-title"><a href={postUrl(p)}>{p.data.title}</a></h3>
+              <p class="wq-item-date"><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time> · {readingMinutes(p.body)} 分鐘閱讀</p>
+            </div>
+            <a class="wq-item-img" href={postUrl(p)} tabindex="-1" aria-hidden="true">
+              <img src={p.data.cover} alt={p.data.coverAlt} width="1200" height="675" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+          </li>
         ))}
-        <li><a class="chip" href="/archive/"><svg class="cat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>全部文章</span><span class="chip-count">{posts.length}</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wq-sec wq-sec--cats" aria-labelledby="wq-browse-h">
+    <div class="wrap">
+      <div class="wq-head"><h2 id="wq-browse-h">{HOME.browseTitle}</h2></div>
+      <ul class="wq-cats">
+        {Object.entries(CATEGORIES).map(([k, c]) => (
+          <li><a href={categoryUrl(k)}><span class="wq-cat-name">{c.name}</span><span class="wq-cat-n">{counts[k]} 篇 →</span></a></li>
+        ))}
+        <li><a href="/archive/"><span class="wq-cat-name">全部文章</span><span class="wq-cat-n">{posts.length} 篇 →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wq-sec" aria-labelledby="wq-more-h">
+    <div class="wrap">
+      <div class="wq-head"><h2 id="wq-more-h">{HOME.moreTitle}</h2><a href="/archive/">文章彙整 →</a></div>
+      <ul class="wq-list">
+        {more.map((p) => (
+          <li class="wq-item">
+            <div class="wq-item-main">
+              <p class="wq-item-cat">{categoryName(p.data.category)}</p>
+              <h3 class="wq-item-title"><a href={postUrl(p)}>{p.data.title}</a></h3>
+              <p class="wq-item-date"><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time> · {readingMinutes(p.body)} 分鐘閱讀</p>
+            </div>
+            <a class="wq-item-img" href={postUrl(p)} tabindex="-1" aria-hidden="true">
+              <img src={p.data.cover} alt={p.data.coverAlt} width="1200" height="675" loading="lazy" decoding="async" />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
   {nl && (
-    <section class="section" aria-label="電郵訂閱">
+    <section class="wq-sec wq-nl" aria-label="電郵訂閱">
       <div class="wrap"><Newsletter variant="band" id="nl-home" /></div>
     </section>
   )}
+
+  <section class="wq-sec wq-about">
+    <div class="wrap"><p class="wq-note">{h.note}</p></div>
+  </section>
 </BaseLayout>
