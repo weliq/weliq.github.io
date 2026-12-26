@@ -12,6 +12,7 @@ const bySlug = Object.fromEntries(posts.map((p) => [p.id, p]));
 const counts = Object.fromEntries(Object.keys(CATEGORIES).map((k) => [k, posts.filter((p) => p.data.category === k).length]));
 const h = HOME.hero;
 // 3 顆大號政策速查按鈕
+const h1Segs = h.title.join('').match(/[^，、]+[，、]?/g) ?? [h.title.join('')];
 const quick = [
   { label: '樂悠咭', desc: '兩蚊兩折・申請資格', slug: 'joyyou-card-2-dollar-scheme-2026' },
   { label: '醫療券', desc: '每年 $2,000・配偶共用', slug: 'elderly-health-voucher-2026' },
@@ -29,7 +30,7 @@ const jsonLd = [
   <section class="wq-top" aria-labelledby="hero-h">
     <div class="wrap">
       <p class="wq-kicker">香港退休・銀髮理財・長者福利</p>
-      <h1 id="hero-h" class="wq-h1">{h.title.join('')}</h1>
+      <h1 id="hero-h" class="wq-h1">{h1Segs.map((seg) => <span class="wq-seg">{seg}</span>)}</h1>
       <p class="wq-sub">{h.sub.split('——')[0]}</p>
       <nav class="wq-quick" aria-label="政策速查">
         {quick.map((q) => (
