@@ -40,6 +40,12 @@ function themeVarsPrimary(n) { return themeCss(n).match(/--c-primary:(#[0-9A-F]{
   {ANALYTICS.ga4Id && (
     <script is:inline define:vars={{ ga4: ANALYTICS.ga4Id, host: ANALYTICS.productionHost, regions: ANALYTICS.deniedRegions }}>
       (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.get('noga') === '1') localStorage.setItem('noga', '1');
+          if (q.get('noga') === '0') localStorage.removeItem('noga');
+          if (localStorage.getItem('noga') === '1') return;
+        } catch (e) {}
         if (location.hostname !== host) return; // 只喺正式網域上報
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -119,15 +125,6 @@ function themeVarsPrimary(n) { return themeCss(n).match(/--c-primary:(#[0-9A-F]{
   </main>
   <Footer showNewsletter={footerNewsletter} />
   <CookieConsent />
-  {SITE.contactEmail && (
-    <script is:inline>
-      document.querySelectorAll('.email-obf').forEach(function (el) {
-        var r = function (s) { return s.split('').reverse().join(''); };
-        var e = r(el.dataset.u) + '@' + r(el.dataset.d), a = document.createElement('a');
-        a.href = 'mailto:' + e; a.textContent = el.dataset.label || e; el.textContent = ''; el.appendChild(a);
-      });
-    </script>
-  )}
   {nl && (
     <script is:inline>
       document.querySelectorAll('form[data-nl]').forEach(function (f) {
